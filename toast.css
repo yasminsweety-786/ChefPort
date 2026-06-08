@@ -1,0 +1,147 @@
+/**
+ * ChefPort Extension Toast Styling
+ * Glassmorphic UI overlays for page notifications.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap');
+
+.chefport-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2147483647; /* Ensure it is on top of everything */
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85); /* Slate 900 */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f8fafc;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 4px 12px -5px rgba(0, 0, 0, 0.4);
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-width: 300px;
+  max-width: 400px;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: auto;
+}
+
+.chefport-toast.chefport-show {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.chefport-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin-right: 12px;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Success State (Accepted) */
+.chefport-toast-success {
+  border-left: 4px solid #10b981; /* Emerald 500 */
+}
+.chefport-toast-success .chefport-icon-container {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+/* Info State (Skipped/Not Accepted) */
+.chefport-toast-info {
+  border-left: 4px solid #f59e0b; /* Amber 500 */
+}
+.chefport-toast-info .chefport-icon-container {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+/* Error State (Failed) */
+.chefport-toast-error {
+  border-left: 4px solid #ef4444; /* Red 500 */
+}
+.chefport-toast-error .chefport-icon-container {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.chefport-content {
+  flex-grow: 1;
+}
+
+.chefport-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: #ffffff;
+}
+
+.chefport-message {
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  color: #94a3b8; /* Slate 400 */
+}
+
+.chefport-close {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 10px;
+  font-size: 16px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.chefport-close:hover {
+  color: #94a3b8;
+}
+
+/* Toast Progress Bar */
+.chefport-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  width: 100%;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.chefport-progress-fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left;
+  animation: chefport-progress-shrink linear forwards;
+}
+
+.chefport-toast-success .chefport-progress-fill {
+  background: #10b981;
+}
+.chefport-toast-info .chefport-progress-fill {
+  background: #f59e0b;
+}
+.chefport-toast-error .chefport-progress-fill {
+  background: #ef4444;
+}
+
+@keyframes chefport-progress-shrink {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

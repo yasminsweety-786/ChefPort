@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "ChefPort",
+  "version": "1.0.0",
+  "description": "Automatically detects CodeChef accepted submissions and pushes them to GitHub in real-time.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://codechef.com/*",
+    "https://*.codechef.com/*",
+    "https://api.github.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codechef.com/*",
+        "https://*.codechef.com/*"
+      ],
+      "css": [
+        "toast.css"
+      ],
+      "js": [
+        "utils.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
